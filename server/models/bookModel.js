@@ -34,7 +34,7 @@ const bookSchema = new mongoose.Schema({
     },
     genre:{
         type:[String],
-        enum:['programming','science','Maths','fiction','horror'],
+        enum:['programming','science','maths','fiction','horror','mythology'],
         default:[]
     },
     issuedBy:{
@@ -65,6 +65,7 @@ const bookSchema = new mongoose.Schema({
 bookSchema.index({title:1})
 bookSchema.index({author:1,genre:1})
 bookSchema.index({title:"text",author:"text",genre:"text"})
+
 bookSchema.statics.getActiveBooksWithUsers = async function(){
      return this.find({isDeleted:false})
      .populate('issuedBy')

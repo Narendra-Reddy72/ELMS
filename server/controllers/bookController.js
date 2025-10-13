@@ -1,7 +1,7 @@
 const Book = require('../models/bookModel');
 
 exports.CreateBook = async(req,res)=>{
-    const{title,author,image,pages,isbn,publishedAt,genre,addedBy} = req.body;
+    const{title,author,image,pages,isbn,publishedAt,genre} = req.body;
     try{
         const newBook =  new Book({
             title,
@@ -10,8 +10,7 @@ exports.CreateBook = async(req,res)=>{
             pages,
             isbn,
             publishedAt,
-            genre,
-            addedBy
+            genre
         })
         await newBook.save()
         return res.status(201).json({success:true,data:newBook})

@@ -9,6 +9,12 @@ const Navbar = () => {
             <li>
                 <Link to="/login"className='p-2 font-medium'>Login</Link>
             </li>
+            <li>
+                <Link to="/books" className='p-2 font-medium'>Books</Link>
+            </li>
+            <li>
+                <Link to="/book" className='p-2 font-medium'>BookForm</Link>
+            </li>
         </ul>
     </nav>
   )
